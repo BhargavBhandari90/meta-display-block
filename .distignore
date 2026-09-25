@@ -1,0 +1,35 @@
+# Excluded from the WordPress.org SVN deploy / plugin zip.
+# Runtime code lives in build/, meta-display-block.php and readme.txt;
+# everything below is development-only.
+
+# Version control
+.git
+.gitignore
+.gitattributes
+.distignore
+
+# GitHub/CI
+.github
+
+# WordPress.org display assets (screenshots/banners; handled separately)
+.wordpress-org
+
+# Node
+node_modules
+package.json
+package-lock.json
+npm-debug.log*
+
+# Source (compiled into build/ at release time)
+src
+
+# Editor/IDE
+.editorconfig
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
