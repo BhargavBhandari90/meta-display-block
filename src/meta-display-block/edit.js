@@ -17,6 +17,7 @@ import './editor.scss';
 import { unseen, seen, media } from '@wordpress/icons';
 import metadata from './block.json';
 import IconPicker from './components/icon-picker';
+import sanitizeSvg from './utils/sanitize-svg';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -159,8 +160,10 @@ export default function Edit( { attributes, setAttributes } ) {
 															: {}
 													}
 													dangerouslySetInnerHTML={ {
-														__html: decodeSvg(
-															iconName
+														__html: sanitizeSvg(
+															decodeSvg(
+																iconName
+															)
 														),
 													} }
 												></div>
