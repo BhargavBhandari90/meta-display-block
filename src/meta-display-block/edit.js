@@ -119,7 +119,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										__next40pxDefaultSize
 										placeholder={ __(
 											'Label',
-											'meta-display'
+											'meta-display-block'
 										) }
 										value={ label }
 										onChange={ ( value ) =>
