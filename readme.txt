@@ -2,7 +2,7 @@
 Contributors:      bhargavbhandari90, biliplugins
 Tags:              block, meta, metadata, custom-field, blocks
 Requires at least: 6.7
-Tested up to:      7.0
+Tested up to:      7.1.2
 Stable tag:        1.0.1
 License:           GPL-2.0-or-later
 Requires PHP:      7.4
