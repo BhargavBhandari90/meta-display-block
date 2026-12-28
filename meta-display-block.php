@@ -123,7 +123,7 @@ function buntywp_meta_display_block_render( $attributes, $post_id ) {
 			);
 		} elseif ( $display_icon && ! empty( $icon_name ) ) {
 				echo '<div class="bwp-icon-display" style="width: ' . esc_attr( $icon_width ) . 'px;">';
-				echo buntywp_meta_display_sanitize_svg( buntywp_meta_display_decode_svg( $icon_name ) );
+				echo buntywp_meta_display_sanitize_svg( buntywp_meta_display_decode_svg( $icon_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is SVG markup sanitized via wp_kses() with a strict allowlist in buntywp_meta_display_sanitize_svg(); esc_html() would break the markup.
 				echo '</div>';
 		}
 
@@ -150,7 +150,7 @@ function buntywp_meta_display_decode_svg( $encoded_svg ) {
 		return '';
 	}
 
-	return urldecode( base64_decode( $encoded_svg ) );
+	return urldecode( base64_decode( $encoded_svg ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Not used for obfuscation; decodes SVG markup stored as a block attribute, symmetric with the base64 encoding done client-side in the icon picker.
 }
 
 /**
@@ -169,19 +169,19 @@ function buntywp_meta_display_sanitize_svg( $svg ) {
 
 	$allowed_tags = array(
 		'svg'            => array(
-			'xmlns'           => true,
-			'xmlns:xlink'     => true,
-			'width'           => true,
-			'height'          => true,
-			'viewbox'         => true,
-			'aria-hidden'     => true,
-			'role'            => true,
-			'focusable'       => true,
-			'fill'            => true,
-			'stroke'          => true,
-			'stroke-width'    => true,
-			'class'           => true,
-			'style'           => true,
+			'xmlns'        => true,
+			'xmlns:xlink'  => true,
+			'width'        => true,
+			'height'       => true,
+			'viewbox'      => true,
+			'aria-hidden'  => true,
+			'role'         => true,
+			'focusable'    => true,
+			'fill'         => true,
+			'stroke'       => true,
+			'stroke-width' => true,
+			'class'        => true,
+			'style'        => true,
 		),
 		'g'              => array(
 			'fill'         => true,
@@ -267,16 +267,16 @@ function buntywp_meta_display_sanitize_svg( $svg ) {
 			'style'        => true,
 		),
 		'text'           => array(
-			'x'            => true,
-			'y'            => true,
-			'dx'           => true,
-			'dy'           => true,
-			'font-size'    => true,
-			'font-family'  => true,
-			'fill'         => true,
-			'transform'    => true,
-			'class'        => true,
-			'style'        => true,
+			'x'           => true,
+			'y'           => true,
+			'dx'          => true,
+			'dy'          => true,
+			'font-size'   => true,
+			'font-family' => true,
+			'fill'        => true,
+			'transform'   => true,
+			'class'       => true,
+			'style'       => true,
 		),
 		'defs'           => array(),
 		'symbol'         => array(
@@ -286,13 +286,13 @@ function buntywp_meta_display_sanitize_svg( $svg ) {
 			'height'  => true,
 		),
 		'use'            => array(
-			'href'        => true,
-			'xlink:href'  => true,
-			'x'           => true,
-			'y'           => true,
-			'width'       => true,
-			'height'      => true,
-			'transform'   => true,
+			'href'       => true,
+			'xlink:href' => true,
+			'x'          => true,
+			'y'          => true,
+			'width'      => true,
+			'height'     => true,
+			'transform'  => true,
 		),
 		'clippath'       => array(
 			'id'        => true,
@@ -307,28 +307,28 @@ function buntywp_meta_display_sanitize_svg( $svg ) {
 		),
 		'lineargradient' => array(
 			'id'                => true,
-			'x1'               => true,
-			'y1'               => true,
-			'x2'               => true,
-			'y2'               => true,
-			'gradientunits'    => true,
-			'gradienttransform'=> true,
+			'x1'                => true,
+			'y1'                => true,
+			'x2'                => true,
+			'y2'                => true,
+			'gradientunits'     => true,
+			'gradienttransform' => true,
 		),
 		'radialgradient' => array(
-			'id'               => true,
-			'cx'               => true,
-			'cy'               => true,
-			'r'                => true,
-			'fx'               => true,
-			'fy'               => true,
-			'gradientunits'    => true,
-			'gradienttransform'=> true,
+			'id'                => true,
+			'cx'                => true,
+			'cy'                => true,
+			'r'                 => true,
+			'fx'                => true,
+			'fy'                => true,
+			'gradientunits'     => true,
+			'gradienttransform' => true,
 		),
 		'stop'           => array(
-			'offset'     => true,
-			'stop-color' => true,
-			'stop-opacity'=> true,
-			'style'      => true,
+			'offset'       => true,
+			'stop-color'   => true,
+			'stop-opacity' => true,
+			'style'        => true,
 		),
 		'title'          => array(),
 		'desc'           => array(),
